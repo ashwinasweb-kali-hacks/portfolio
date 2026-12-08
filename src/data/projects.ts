@@ -89,7 +89,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Controller-first gaming shell (ai.axton.app) with real-time Bluetooth gamepad telemetry, runtime microphone audio visualization, 10-slot .axtonsave ZIP storage, and adaptive quality caps.',
     domain: 'android',
-    image: './media/axton.png',
+    image: 'https://raw.githubusercontent.com/ashwinasweb-kali-hacks/portfolio/main/public/media/axton.png',
     imageAlt: 'AXTON console UI running on Android tablet',
     techIcons: ['react', 'typescript', 'android'],
     tags: ['React', 'TypeScript', 'Android WebView', 'Gamepad API'],
@@ -103,7 +103,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Zero-telemetry navigation combining Kotlin, Jetpack Compose, MapLibre Native, SQLite FTS5 offline place search, and GNSS foreground navigation without mandatory cloud APIs.',
     domain: 'android',
-    image: './media/bharat-maps.png',
+    image: 'https://raw.githubusercontent.com/ashwinasweb-kali-hacks/portfolio/main/public/media/bharat-maps.png',
     imageAlt: 'Bharat-Maps turn-by-turn dark mode navigation screen',
     techIcons: ['kotlin', 'android', 'sqlite'],
     tags: ['Kotlin', 'Compose', 'MapLibre', 'SQLite FTS5'],
@@ -116,7 +116,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Portable offensive-security laptop built around Raspberry Pi 5 (16 GB), NVMe SSD, 10,000 mAh UPS battery, Alfa high-gain Wi-Fi, and a custom 3D-printed PETG chassis.',
     domain: 'hardware',
-    image: './media/cliper-x.jpg',
+    image: 'https://raw.githubusercontent.com/ashwinasweb-kali-hacks/portfolio/main/public/media/cliper-x.jpg',
     imageAlt: 'CLIPER-X cyberdeck custom 3D hardware render',
     techIcons: ['linux', 'raspberrypi', 'hackclub'],
     tags: ['Kali Linux', 'Raspberry Pi 5', 'Hardware', 'Hack Club Grant'],
