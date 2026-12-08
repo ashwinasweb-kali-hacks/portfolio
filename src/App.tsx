@@ -72,14 +72,6 @@ export function App() {
                 <TechLogo name="hackclub" size={17} />
                 <span>Hack Club</span>
               </a>
-              <a
-                className="pf-nav-link"
-                href="https://luminastudio777.netlify.app/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>LuminaStudio ↗</span>
-              </a>
             </nav>
 
             <button
@@ -341,14 +333,6 @@ export function App() {
               >
                 <TechLogo name="hackclub" size={16} />
                 <span>Hack Club</span>
-              </a>
-              <a
-                className="pf-btn-ghost"
-                href="https://luminastudio777.netlify.app/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>LuminaStudio ↗</span>
               </a>
             </div>
           </div>
