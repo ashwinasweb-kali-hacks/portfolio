@@ -8,3 +8,4 @@
   <text x="80" y="206" fill="#38bdf8" font-family="monospace" font-size="13">[ROLLBACK] .\restore.ps1 -Record state\applied.txt</text>
   <text x="80" y="240" fill="#cbd5e1" font-family="monospace" font-size="13">System packages: 309 -&gt; 274 | Root required: false</text>
 </svg>
+

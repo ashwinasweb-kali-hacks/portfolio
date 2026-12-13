@@ -147,3 +147,4 @@ export const TechLogo: React.FC<{ name: TechKey; size?: number }> = ({ name, siz
       );
   }
 };
+

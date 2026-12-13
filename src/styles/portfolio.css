@@ -560,6 +560,145 @@ a {
   color: var(--pf-text-muted);
 }
 
+/* Certifications & Skill Tracks */
+.pf-cert-summary {
+  margin: 6px 0 0;
+  font-family: var(--pf-font-mono);
+  font-size: 12px;
+  color: var(--pf-text-muted);
+}
+
+.pf-cert-search {
+  height: 38px;
+  min-width: min(290px, 100%);
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pf-border);
+  background: var(--pf-surface);
+  color: var(--pf-text);
+  font-family: var(--pf-font-sans);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.pf-cert-search:focus {
+  border-color: var(--pf-text);
+}
+
+.pf-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.pf-cert-card {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--pf-border);
+  background: var(--pf-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.pf-cert-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pf-text);
+  background: var(--pf-surface-hover);
+}
+
+.pf-cert-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pf-cert-issuer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.pf-cert-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--pf-border);
+  flex-shrink: 0;
+}
+
+.pf-cert-issuer {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pf-text);
+}
+
+.pf-cert-date {
+  font-family: var(--pf-font-mono);
+  font-size: 11px;
+  color: var(--pf-text-muted);
+  margin-top: 2px;
+}
+
+.pf-cert-status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--pf-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--pf-border);
+  color: var(--pf-text-secondary);
+  white-space: nowrap;
+}
+
+.pf-cert-status.is-verified {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+[data-theme='dark'] .pf-cert-status.is-verified {
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
+.pf-cert-id {
+  font-family: var(--pf-font-mono);
+  font-size: 11px;
+  color: var(--pf-text-muted);
+  margin-top: 6px;
+}
+
+.pf-cert-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf-cert-verify {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pf-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pf-text);
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.pf-cert-verify:hover {
+  border-color: var(--pf-text);
+  background: var(--pf-text);
+  color: var(--pf-bg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf-reveal {
     opacity: 1;

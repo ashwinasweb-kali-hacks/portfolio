@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AmbientField3D } from './components/AmbientField3D';
+import { Certifications } from './components/Certifications';
 import { HeroScene3D } from './components/HeroScene3D';
 import { AshwinMark, TechLogo } from './components/TechLogos';
 import {
@@ -53,7 +54,13 @@ export function App() {
           </a>
 
           <div className="pf-nav-right">
-            <nav style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }} aria-label="External profiles">
+            <nav style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'center' }} aria-label="Primary navigation">
+              <a className="pf-nav-link" href="#projects">
+                <span>Projects</span>
+              </a>
+              <a className="pf-nav-link" href="#certifications">
+                <span>Certifications</span>
+              </a>
               <a
                 className="pf-nav-link"
                 href="https://github.com/ashwinasweb-kali-hacks"
@@ -220,7 +227,7 @@ export function App() {
         </section>
 
         {/* 03 / Things I've Built (Photos + Logos) */}
-        <section className="pf-section pf-reveal" aria-labelledby="projects-heading">
+        <section id="projects" className="pf-section pf-reveal" aria-labelledby="projects-heading">
           <div className="pf-sec-header">
             <h2 id="projects-heading" className="pf-sec-title">
               <span className="pf-sec-num">03 /</span>Things I&apos;ve Built
@@ -302,7 +309,10 @@ export function App() {
           </div>
         </section>
 
-        {/* 04 / Connect */}
+        {/* 04 / Certifications & Skill Tracks */}
+        <Certifications />
+
+        {/* 05 / Connect */}
         <section className="pf-section pf-reveal" aria-labelledby="connect-heading">
           <div className="pf-connect-box">
             <div>
