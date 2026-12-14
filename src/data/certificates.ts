@@ -22,7 +22,15 @@ export const CERT_CATEGORIES: Array<{ id: CertCategory; label: string }> = [
   { id: 'code', label: 'Code & Mobile' },
 ];
 
-export const CERTIFICATES: CertificateItem[] = [
+// Promote completed items from `targetCertificates` into `verifiedCertificates`
+// with `status: 'verified'`, real `credentialId`, `issueDate`, and `verifyUrl`.
+export const verifiedCertificates: CertificateItem[] = [];
+
+export const CERTIFICATES: CertificateItem[] = verifiedCertificates.filter(
+  (cert) => cert.status === 'verified'
+);
+
+export const targetCertificates: CertificateItem[] = [
   // Priority fast, free starter targets
   {
     id: 'mongodb-skill-badge',

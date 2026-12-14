@@ -3,6 +3,7 @@ import { AmbientField3D } from './components/AmbientField3D';
 import { Certifications } from './components/Certifications';
 import { HeroScene3D } from './components/HeroScene3D';
 import { AshwinMark, TechLogo } from './components/TechLogos';
+import { CERTIFICATES } from './data/certificates';
 import {
   DISCIPLINES,
   PROJECTS,
@@ -39,6 +40,7 @@ export function App() {
     return () => io.disconnect();
   }, [filter]);
 
+  const hasVerifiedCerts = CERTIFICATES.some((c) => c.status === 'verified');
   const visibleProjects =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.domain === filter);
 
@@ -58,9 +60,11 @@ export function App() {
               <a className="pf-nav-link" href="#projects">
                 <span>Projects</span>
               </a>
-              <a className="pf-nav-link" href="#certifications">
-                <span>Certifications</span>
-              </a>
+              {hasVerifiedCerts && (
+                <a className="pf-nav-link" href="#certifications">
+                  <span>Certifications</span>
+                </a>
+              )}
               <a
                 className="pf-nav-link"
                 href="https://github.com/ashwinasweb-kali-hacks"
@@ -309,10 +313,10 @@ export function App() {
           </div>
         </section>
 
-        {/* 04 / Certifications & Skill Tracks */}
-        <Certifications />
+        {/* 04 / Verified Certifications (hidden until at least 1 verified credential exists) */}
+        {hasVerifiedCerts && <Certifications />}
 
-        {/* 05 / Connect */}
+        {/* Connect */}
         <section className="pf-section pf-reveal" aria-labelledby="connect-heading">
           <div className="pf-connect-box">
             <div>

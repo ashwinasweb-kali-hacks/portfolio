@@ -12,14 +12,14 @@ export function Certifications() {
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
 
-  const verifiedCount = useMemo(
-    () => CERTIFICATES.filter((c) => c.status === 'verified').length,
+  const verifiedCertificates = useMemo(
+    () => CERTIFICATES.filter((c) => c.status === 'verified'),
     []
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CERTIFICATES.filter((c) => {
+    return verifiedCertificates.filter((c) => {
       if (category !== 'all' && c.category !== category) return false;
       if (!q) return true;
       return (
@@ -28,7 +28,11 @@ export function Certifications() {
         c.skills.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [category, query]);
+  }, [category, query, verifiedCertificates]);
+
+  if (verifiedCertificates.length === 0) {
+    return null;
+  }
 
   const isFiltered = category !== 'all' || query.trim().length > 0;
   const visible =
@@ -43,11 +47,11 @@ export function Certifications() {
       <div className="pf-sec-header">
         <div>
           <h2 id="certs-heading" className="pf-sec-title">
-            <span className="pf-sec-num">04 /</span>Certifications &amp; Skill Tracks
+            <span className="pf-sec-num">04 /</span>Verified Certifications
           </h2>
           <p className="pf-cert-summary">
-            {CERTIFICATES.length} curated industry tracks · {verifiedCount} verified ·{' '}
-            {CERTIFICATES.length - verifiedCount} active exam targets
+            {verifiedCertificates.length} verified credential
+            {verifiedCertificates.length === 1 ? '' : 's'}
           </p>
         </div>
 
@@ -70,8 +74,8 @@ export function Certifications() {
         {CERT_CATEGORIES.map((cat) => {
           const count =
             cat.id === 'all'
-              ? CERTIFICATES.length
-              : CERTIFICATES.filter((c) => c.category === cat.id).length;
+              ? verifiedCertificates.length
+              : verifiedCertificates.filter((c) => c.category === cat.id).length;
           return (
             <button
               key={cat.id}
@@ -89,67 +93,58 @@ export function Certifications() {
 
       {visible.length === 0 ? (
         <div className="pf-about-card">
-          <p className="pf-card-sub">No certification tracks match &ldquo;{query}&rdquo;.</p>
+          <p className="pf-card-sub">No verified certifications match &ldquo;{query}&rdquo;.</p>
         </div>
       ) : (
         <div className="pf-certs-grid">
-          {visible.map((cert) => {
-            const isVerified = cert.status === 'verified';
-            return (
-              <article key={cert.id} className="pf-cert-card">
-                <div>
-                  <div className="pf-cert-top">
-                    <div className="pf-cert-issuer-wrap">
-                      <img
-                        src={cert.badgeImage}
-                        alt={`${cert.issuer} badge`}
-                        className="pf-cert-badge"
-                        loading="lazy"
-                      />
-                      <div>
-                        <div className="pf-cert-issuer">{cert.issuer}</div>
-                        <div className="pf-cert-date">{cert.issueDate}</div>
-                      </div>
+          {visible.map((cert) => (
+            <article key={cert.id} className="pf-cert-card">
+              <div>
+                <div className="pf-cert-top">
+                  <div className="pf-cert-issuer-wrap">
+                    <img
+                      src={cert.badgeImage}
+                      alt={`${cert.issuer} badge`}
+                      className="pf-cert-badge"
+                      loading="lazy"
+                    />
+                    <div>
+                      <div className="pf-cert-issuer">{cert.issuer}</div>
+                      <div className="pf-cert-date">{cert.issueDate}</div>
                     </div>
+                  </div>
 
-                    <span
-                      className={`pf-cert-status ${isVerified ? 'is-verified' : ''}`}
-                    >
-                      {isVerified ? 'Verified ✓' : 'Target'}
+                  <span className="pf-cert-status is-verified">Verified ✓</span>
+                </div>
+
+                <h3 className="pf-card-h3" style={{ marginTop: 12 }}>
+                  {cert.title}
+                </h3>
+
+                <div className="pf-cert-id">{`ID: ${cert.credentialId}`}</div>
+              </div>
+
+              <div className="pf-cert-foot">
+                <div className="pf-tag-row">
+                  {cert.skills.map((skill) => (
+                    <span key={skill} className="pf-tag">
+                      {skill}
                     </span>
-                  </div>
-
-                  <h3 className="pf-card-h3" style={{ marginTop: 12 }}>
-                    {cert.title}
-                  </h3>
-
-                  <div className="pf-cert-id">
-                    {isVerified ? `ID: ${cert.credentialId}` : `Status: ${cert.credentialId}`}
-                  </div>
+                  ))}
                 </div>
 
-                <div className="pf-cert-foot">
-                  <div className="pf-tag-row">
-                    {cert.skills.map((skill) => (
-                      <span key={skill} className="pf-tag">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a
-                    href={cert.verifyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pf-cert-verify"
-                  >
-                    <span>{isVerified ? 'Verify Credential' : 'Open Track'}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </article>
-            );
-          })}
+                <a
+                  href={cert.verifyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pf-cert-verify"
+                >
+                  <span>Verify Credential</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       )}
 
@@ -162,7 +157,7 @@ export function Certifications() {
           >
             {showAll
               ? `Show Top ${INITIAL_VISIBLE_COUNT}`
-              : `Show All ${filtered.length} Certification & Security Tracks`}
+              : `Show All ${filtered.length} Verified Certifications`}
           </button>
         </div>
       )}
