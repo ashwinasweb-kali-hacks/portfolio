@@ -13,6 +13,8 @@ export interface ProjectItem {
   techIcons: TechKey[];
   tags: string[];
   repoUrl: string;
+  liveUrl?: string;
+  hours?: string;
   badge?: string;
 }
 
@@ -83,6 +85,21 @@ export const DISCIPLINES: DisciplineItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'tasky',
+    title: 'Tasky',
+    tagline: 'Calm to-do app over an illustrated landscape',
+    description:
+      'Full-bleed landscape to-do app with Smart Lists, subtasks, repeats, tags, drag and drop, a command palette, JSON import/export and four illustrated scenes. Runs in the browser on localStorage. Live at tasks.inky-healer.workers.dev.',
+    domain: 'systems',
+    image: './media/tasky.png',
+    imageAlt: 'Tasky Inbox screen with the Dusk landscape background',
+    techIcons: ['typescript', 'react'],
+    tags: ['TypeScript', 'React', 'Cloudflare Worker', 'localStorage'],
+    repoUrl: 'https://github.com/ashwinasweb-kali-hacks/tasky',
+    liveUrl: 'https://tasks.inky-healer.workers.dev',
+    hours: '14h 41m',
+  },
+  {
     id: 'axton',
     title: 'AXTON',
     tagline: 'Pure black console portal and Android WebView shell',
@@ -121,6 +138,7 @@ export const PROJECTS: ProjectItem[] = [
     techIcons: ['linux', 'raspberrypi', 'hackclub'],
     tags: ['Kali Linux', 'Raspberry Pi 5', 'Hardware', 'Hack Club Grant'],
     repoUrl: 'https://github.com/ashwinasweb-kali-hacks/CLIPER-X-OS',
+    hours: '2h 42m',
     badge: 'Hack Club Grant',
   },
   {
@@ -148,6 +166,7 @@ export const PROJECTS: ProjectItem[] = [
     techIcons: ['python', 'threejs', 'ollama'],
     tags: ['Python', 'Three.js', 'WebXR', 'RK3576'],
     repoUrl: 'https://github.com/ashwinasweb-kali-hacks/Jarvis',
+    hours: '7h 39m',
   },
   {
     id: 'shiro',
@@ -175,4 +194,23 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['PowerShell', 'ADB', 'Android 14'],
     repoUrl: 'https://github.com/ashwinasweb-kali-hacks/RedmiPad-Debloat',
   },
+];
+
+export interface ProjectDuration {
+  name: string;
+  time: string;
+}
+
+/** Hackatime project durations, as shown on the Hackatime dashboard. */
+export const PROJECT_DURATIONS: ProjectDuration[] = [
+  { name: 'FreeLLMAPI', time: '33h 51m' },
+  { name: 'Tasky', time: '14h 41m' },
+  { name: 'jarvis-444-main', time: '7h 53m' },
+  { name: 'jarvis', time: '7h 39m' },
+  { name: 'neon-vector-blaster', time: '5h 33m' },
+  { name: 'mobileassistant', time: '3h 37m' },
+  { name: 'cleanyourtv', time: '2h 42m' },
+  { name: 'Documents', time: '1h 56m' },
+  { name: 'Default Project', time: '1h 53m' },
+  { name: 'scratch', time: '1h 36m' },
 ];

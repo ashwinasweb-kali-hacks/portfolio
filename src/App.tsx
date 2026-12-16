@@ -6,6 +6,7 @@ import { AshwinMark, TechLogo } from './components/TechLogos';
 import { CERTIFICATES } from './data/certificates';
 import {
   DISCIPLINES,
+  PROJECT_DURATIONS,
   PROJECTS,
   STACK_LOGOS,
   type ProjectDomain,
@@ -283,6 +284,7 @@ export function App() {
                         ))}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        {p.hours && <span className="pf-project-badge">⏱ {p.hours}</span>}
                         {p.badge && <span className="pf-project-badge">{p.badge}</span>}
                         <span className="pf-project-arrow" aria-hidden="true">
                           ↗
@@ -310,6 +312,21 @@ export function App() {
                 </div>
               </a>
             ))}
+          </div>
+
+          <div className="pf-durations">
+            <div className="pf-durations-head">
+              <h3 className="pf-card-h3">Project durations</h3>
+              <span className="pf-card-num">Tracked with Hackatime</span>
+            </div>
+            <ul className="pf-durations-list">
+              {PROJECT_DURATIONS.map((d) => (
+                <li key={d.name} className="pf-duration-row">
+                  <span className="pf-duration-name">{d.name}</span>
+                  <span className="pf-duration-time">{d.time}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
